@@ -55,10 +55,10 @@ November 2026.
 | `gpu` | `gpu/<manufacturer>/<year>/<consumer\|enterprise>/<slug>.json` | 2,864 | `gpu/nvidia/2025/consumer/geforce-rtx-5090.json` |
 | `socket` | `socket/<slug>.json` | 82 | `socket/lga1156.json` |
 | `chipset` | `chipset/<manufacturer>/<slug>.json` | 725 | `chipset/intel/intel-z790.json` |
-| `smartphone` | `smartphone/<brand>/<year>/<slug>.json` or `smartphone/<brand>/<year>/<base_model>/<slug>.json` | 97,377 | `smartphone/samsung/2025/galaxy-s25.json` |
-| `tablet` | `tablet/<brand>/<year>/<base_model>/<slug>.json` | 3,723 | `tablet/huawei/2020/matepad-t8/matepad-t8.json` |
+| `smartphone` | `smartphone/<brand>/<year>/<slug>.json` or `smartphone/<brand>/<year>/<base_model>/<slug>.json` | 97,779 | `smartphone/samsung/2025/galaxy-s25.json` |
+| `tablet` | `tablet/<brand>/<year>/<base_model>/<slug>.json` | 3,773 | `tablet/huawei/2020/matepad-t8/matepad-t8.json` |
 | `watch` | `watch/<brand>/<year>/<base_model>/<slug>.json` | 598 | `watch/samsung/2024/galaxy-watch-fe/…` |
-| `pda` | `pda/<brand>/<year>/<base_model>/<slug>.json` | 468 | `pda/hp/2000/ipaq-h3600/ipaq-h3600-base.json` |
+| `pda` | `pda/<brand>/<year>/<base_model>/<slug>.json` | 470 | `pda/hp/2000/ipaq-h3600/ipaq-h3600-base.json` |
 | `laptop` | `laptop/<brand>/<year>/<base_model>/<slug>.json` | 6,511 | `laptop/dell/2017/dell-inspiron-5567/…` |
 | `monitor` | `monitor/<brand>/<year>/<base_model>/<slug>.json` | 440 | `monitor/samsung/2023/samsung-m50b/…` |
 | `device_catalog` | `device_catalog/<brand>/<slug>.json` | 20,366 | `device_catalog/kazam/kazam-thunder-345-lte.json` |

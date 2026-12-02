@@ -19,14 +19,20 @@ const endpoints = [
   { label: "/v1/monitors", desc: "List all monitors", href: `${apiBase}v1/monitors/index.json` },
   { label: "/v1/watches", desc: "List all watches", href: `${apiBase}v1/watches/index.json` },
   { label: "/v1/pdas", desc: "List all PDAs", href: `${apiBase}v1/pdas/index.json` },
-  { label: "/v1/socs/{slug}", desc: "System-on-chip detail", href: `${apiBase}v1/socs/snapdragon-8-elite-gen-5/index.json` },
-  { label: "/v1/gpus/{slug}", desc: "Discrete GPU detail", href: `${apiBase}v1/gpus/geforce-rtx-5090/index.json` },
-  { label: "/v1/cpus/{slug}", desc: "Desktop / laptop CPU", href: `${apiBase}v1/cpus/core-i9-14900k/index.json` },
+  { label: "/v1/cpus", desc: "List all CPUs", href: `${apiBase}v1/cpus/index.json` },
+  { label: "/v1/cpus/{slug}", desc: "CPU detail + scores", href: `${apiBase}v1/cpus/core-i9-14900k/index.json` },
+  { label: "/v1/gpus", desc: "List all GPUs", href: `${apiBase}v1/gpus/index.json` },
+  { label: "/v1/gpus/{slug}", desc: "GPU detail + scores", href: `${apiBase}v1/gpus/geforce-rtx-5090/index.json` },
+  { label: "/v1/socs", desc: "List all SoCs", href: `${apiBase}v1/socs/index.json` },
+  { label: "/v1/socs/{slug}", desc: "SoC detail + scores", href: `${apiBase}v1/socs/snapdragon-8-elite-gen-5/index.json` },
   { label: "/v1/sockets", desc: "List all CPU sockets", href: `${apiBase}v1/sockets/index.json` },
+  { label: "/v1/sockets/{slug}", desc: "Socket detail", href: `${apiBase}v1/sockets/lga1700/index.json` },
   { label: "/v1/chipsets", desc: "List all chipsets", href: `${apiBase}v1/chipsets/index.json` },
+  { label: "/v1/chipsets/{slug}", desc: "Chipset detail + sockets", href: `${apiBase}v1/chipsets/intel-z790/index.json` },
   { label: "/v1/software", desc: "List all software", href: `${apiBase}v1/software/index.json` },
   { label: "/v1/websites", desc: "List all websites", href: `${apiBase}v1/websites/index.json` },
-  { label: "/v1/brands", desc: "All brands", href: `${apiBase}v1/brands/index.json` },
+  { label: "/v1/device-catalog", desc: "Google Play device catalog", href: `${apiBase}v1/device-catalog/index.json` },
+  { label: "/v1/brands", desc: "List all brands", href: `${apiBase}v1/brands/index.json` },
 ];
 ---
 
@@ -47,7 +53,7 @@ const endpoints = [
     })();
   </script>
   <title>TechAPI — open data for consumer electronics specs</title>
-  <meta name="description" content="A free, open, static dataset of smartphone, tablet, laptop, SoC, GPU and CPU specs — plus software and websites — with computed scores. No key, no server — just fetch JSON." />
+  <meta name="description" content="A free, open, static dataset of CPU, GPU, SoC, chipset, socket, smartphone, tablet and laptop specs — plus software and websites — with computed scores. No key, no server — just fetch JSON." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -62,8 +68,8 @@ const endpoints = [
         <img class="brand-mark" src={`${base}techapi-mark.png`} alt="" aria-hidden="true" />TechAPI<span class="cursor" aria-hidden="true"></span>
       </a>
       <div class="nav-links">
-        <a href="#history">History</a>
-        <a href="#playground">Playground</a>
+        <a href="#history">history</a>
+        <a href="#playground">playground</a>
         <a href="#featured">devices</a>
         <a href="#verification">verified</a>
         <a href="#endpoints">endpoints</a>
@@ -89,7 +95,7 @@ const endpoints = [
           <span class="ln">for <em>consumer</em></span>
           <span class="ln"><span class="box">electronics</span></span>
         </h1>
-        <p class="tagline">Structured specs &amp; computed scores for smartphones, SoCs, GPUs and CPUs — served as plain static JSON. Free and open.</p>
+        <p class="tagline">Structured specs &amp; computed scores for CPUs, GPUs, SoCs, chipsets, phones and laptops — served as plain static JSON. Free and open.</p>
         <div class="hero-cta">
           <a class="btn primary" href="#history">View dataset history <span class="arr">→</span></a>
           <a class="btn" href="#playground">Open Playground</a>
@@ -126,9 +132,9 @@ const endpoints = [
       <div class="wrap">
         <div class="sec-head">
           <div>
-            <span class="kicker">00 - History</span>
+            <span class="kicker">00 — History</span>
             <h2 style="margin-top:14px">Dataset growth over time</h2>
-            <p class="sec-sub">Every dump commit is replayed into a growth chart — from the first snapshot to the latest sync — showing how many records each one added.</p>
+            <p class="sec-sub">Every release is replayed into a growth chart — from the first snapshot to the latest — showing how many records each one added.</p>
           </div>
           <span class="num">v1/index.json</span>
         </div>
@@ -213,7 +219,7 @@ const endpoints = [
         <div class="sec-head">
           <div>
             <span class="kicker">02 — Devices</span>
-            <h2 style="margin-top:14px">Featured devices</h2>
+            <h2 style="margin-top:14px">Featured parts and devices</h2>
             <p class="sec-sub">Each card is built from a live detail response. Click one to load it into the playground.</p>
           </div>
         </div>
@@ -272,7 +278,7 @@ const endpoints = [
           <div>
             <span class="kicker">05 — Verification</span>
             <h2 style="margin-top:14px">Checked against reality, not just well-formed</h2>
-            <p class="sec-sub">Passing validation only means a record is <em>shaped</em> right. A separate verification layer scores how confident we are that it describes a real, existing device — and only then sets its <code>verified</code> flag.</p>
+            <p class="sec-sub">Passing validation only means a record is <em>shaped</em> right. A separate verification layer compares each record with the source it cites — and only then sets its <code>verified</code> flag.</p>
           </div>
           <span class="num">data/_verify/status.json</span>
         </div>
@@ -306,8 +312,8 @@ const endpoints = [
           <ol class="verify-tiers">
             <li><span class="vt-n">T0</span><div><h4>Offline trust score</h4><p>Completeness, cross-field consistency and source authority score every record into a <b>green / yellow / red</b> band — deterministic, no network.</p></div></li>
             <li><span class="vt-n">T1</span><div><h4>Source liveness</h4><p>Each record's <code>source_urls</code> are checked for reachability.</p></div></li>
-            <li><span class="vt-n">T2</span><div><h4>External cross-reference</h4><p>Claims are matched against Wikidata by exact title and release year.</p></div></li>
-            <li><span class="vt-n">T3</span><div><h4>Promotion</h4><p>A green record becomes <code>verified</code>; an external contradiction vetoes it. Accuracy stays reality-based.</p></div></li>
+            <li><span class="vt-n">T2</span><div><h4>Cited-source check</h4><p>Values are compared with the Wikipedia table row, infobox or Wikidata item the record cites.</p></div></li>
+            <li><span class="vt-n">T3</span><div><h4>Promotion</h4><p>A record becomes <code>verified</code> when its name and at least one more field agree with the source and nothing disagrees.</p></div></li>
           </ol>
         </div>
       </div>
@@ -317,7 +323,7 @@ const endpoints = [
     <section class="block" id="docs">
       <div class="wrap">
         <div class="endcta" data-reveal>
-          <span class="kicker" style="justify-content:center">curl techapi.dev/v1/...</span>
+          <span class="kicker" style="justify-content:center">curl gettechapi.github.io/TechAPI/v1/...</span>
           <h2 style="margin-top:18px">Start fetching in one line</h2>
           <p>No sign-up, no rate limit, no SDK. Point <code>fetch()</code> or <code>curl</code> at a URL and you have structured specs. Code is MIT, data is CC-BY-SA 4.0.</p>
           <div class="hero-cta">

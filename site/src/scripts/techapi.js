@@ -128,7 +128,7 @@ async function loadList(resource) {
   async function runDemo() {
     timers.forEach(clearTimeout); timers = [];
     const demo = DEMOS[di];
-    const full = `curl techapi.dev/v1/${demo.resource}/${demo.slug}`;
+    const full = `curl ${absUrl(`/v1/${demo.resource}/${demo.slug}/index.json`).replace(/^https?:\/\//, "")}`;
     statusEl.innerHTML = ""; respEl.innerHTML = "";
 
     let data;
@@ -179,7 +179,7 @@ async function loadList(resource) {
 (function stats() {
   const el = document.getElementById("stats");
   if (!el) return;
-  const order = ["games", "software", "websites", "smartphones", "laptops", "tablets", "monitors", "watches", "pdas", "device-catalog", "socs", "gpus", "cpus", "sockets", "chipsets", "brands"];
+  const order = ["cpus", "gpus", "socs", "chipsets", "sockets", "smartphones", "laptops", "tablets", "monitors", "watches", "pdas", "brands", "software", "websites", "device-catalog", "games"];
   const label = {
     games: "games",
     software: "software",
@@ -248,7 +248,7 @@ function countUp(node, target, opts = {}) {
   const listEl = document.getElementById("history-list");
   if (!totalEl || !countsEl || !chartEl || !listEl) return;
 
-  const order = ["games", "software", "websites", "smartphones", "laptops", "tablets", "monitors", "watches", "pdas", "device-catalog", "socs", "gpus", "cpus", "sockets", "chipsets", "brands"];
+  const order = ["cpus", "gpus", "socs", "chipsets", "sockets", "smartphones", "laptops", "tablets", "monitors", "watches", "pdas", "brands", "software", "websites", "device-catalog", "games"];
   const label = {
     games: "Games",
     software: "Software",
@@ -665,7 +665,8 @@ document.getElementById("pg-copy")?.addEventListener("click", (e) => {
   const b = e.currentTarget, p = b.textContent; b.textContent = "Copied ✓"; setTimeout(() => (b.textContent = p), 1200);
 });
 if (resSel) populateSlugs("smartphones").then((items) => {
-  slugIn.value = (items[0] && items[0].slug) || "galaxy-s26-ultra";
+  const preferred = "galaxy-s26-ultra";
+  slugIn.value = items.some((it) => it.slug === preferred) ? preferred : (items[0] && items[0].slug) || preferred;
   run("smartphones", slugIn.value);
 });
 

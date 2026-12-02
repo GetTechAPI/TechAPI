@@ -118,11 +118,20 @@ function commitsOf(args) {
   return commits.reverse();
 }
 
+// A merge commit's subject is "Merge pull request #N from …"; the pull request's
+// own title is the first line of the body.
+function titleOf(c) {
+  const merge = /^Merge pull request #(\d+)/.exec(c.title || "");
+  if (!merge) return (c.title || "Dataset sync").trim();
+  const body = git(["log", "-1", "--format=%b", c.sha]).trim().split("\n")[0].trim();
+  return body ? `${body} (#${merge[1]})` : `Release #${merge[1]}`;
+}
+
 function pointOf(c, { counts, total }) {
   return {
     sha: c.sha.slice(0, 7),
     date: c.date,
-    title: (c.title || "Dataset sync").trim(),
+    title: titleOf(c),
     url: `${REPO_URL}/commit/${c.sha}`,
     total,
     counts,

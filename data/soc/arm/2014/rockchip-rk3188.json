@@ -4,10 +4,22 @@
   "manufacturer": "arm",
   "release_date": "2014-01-01",
   "process_nm": 28.0,
+  "cpu_config": {
+    "performance": null,
+    "efficiency": null,
+    "architecture": "4x Cortex-A9",
+    "clocks_ghz": [
+      1.6
+    ],
+    "core_count": 4
+  },
   "gpu_name": "Mali-400",
+  "gpu_cores": 4,
+  "gpu_clock_mhz": 533,
   "verified": false,
   "source_urls": [
-    "https://www.kaggle.com/datasets/msainani/gsmarena-mobile-devices"
+    "https://www.kaggle.com/datasets/msainani/gsmarena-mobile-devices",
+    "https://en.wikipedia.org/wiki/Rockchip#ARMv7-A_processors"
   ],
   "raw_chipset": "Rockchip RK3188"
 }

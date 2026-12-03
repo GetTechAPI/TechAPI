@@ -4,10 +4,21 @@
   "manufacturer": "mediatek",
   "release_date": "2017-01-01",
   "process_nm": 16.0,
+  "cpu_config": {
+    "performance": 4,
+    "efficiency": 4,
+    "architecture": "4x Cortex-A53 + 4x Cortex-A53",
+    "clocks_ghz": [
+      2.3,
+      1.65
+    ],
+    "core_count": 8
+  },
   "gpu_name": "Mali-G71 MP2",
   "verified": false,
   "source_urls": [
-    "https://www.kaggle.com/datasets/msainani/gsmarena-mobile-devices"
+    "https://www.kaggle.com/datasets/msainani/gsmarena-mobile-devices",
+    "https://en.wikipedia.org/wiki/List_of_MediaTek_systems_on_chips#Helio_P_Series_(2015%E2%80%932020)"
   ],
   "raw_chipset": "Mediatek Helio P30 (16 nm)",
   "gpu_cores": 2

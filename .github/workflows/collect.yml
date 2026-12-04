@@ -74,7 +74,7 @@ jobs:
       inputs.task == 'ingest'
     permissions:
       contents: read
-    uses: GetTechAPI/TechEngine/.github/workflows/ingest.yml@fc2ae8ffae329755a75aa3c0a48969aa73969c9d # main, TechEngine #141
+    uses: GetTechAPI/TechEngine/.github/workflows/ingest.yml@4368716b574e6f58c7fac9fd4d5f5e42098a066f # main, TechEngine #141
     with:
       category: ${{ inputs.category }}
       limit: ${{ inputs.limit }}
@@ -86,7 +86,7 @@ jobs:
       inputs.task == 'refresh'
     permissions:
       contents: read
-    uses: GetTechAPI/TechEngine/.github/workflows/refresh.yml@fc2ae8ffae329755a75aa3c0a48969aa73969c9d # main, TechEngine #141
+    uses: GetTechAPI/TechEngine/.github/workflows/refresh.yml@4368716b574e6f58c7fac9fd4d5f5e42098a066f # main, TechEngine #141
     with:
       sleep: ${{ inputs.sleep }}
 
@@ -96,7 +96,7 @@ jobs:
       inputs.task == 'promote'
     permissions:
       contents: read
-    uses: GetTechAPI/TechEngine/.github/workflows/verify-promote.yml@fc2ae8ffae329755a75aa3c0a48969aa73969c9d # main, TechEngine #141
+    uses: GetTechAPI/TechEngine/.github/workflows/verify-promote.yml@4368716b574e6f58c7fac9fd4d5f5e42098a066f # main, TechEngine #141
     with:
       apply: ${{ inputs.apply }}
       max_urls: ${{ inputs.max_urls }}

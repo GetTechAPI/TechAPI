@@ -171,14 +171,12 @@ if [ -n "$number" ]; then
   if [ "$draft" = true ]; then bot pr ready "$number" --repo "$repo" --undo; fi
   bot pr edit "$number" --repo "$repo" --title "$title" --body-file "$dir/body.md" \
     --add-assignee Seungpyo1007 --add-assignee TechEngineBot \
-    --add-label data --add-label enhancement \
-    --milestone "Massive dataset rebuild (1989-2026)"
+    --add-label data --add-label enhancement
 else
   set -- --repo "$repo" --base develop --head "$branch" --title "$title" \
     --body-file "$dir/body.md" \
     --assignee Seungpyo1007 --assignee TechEngineBot \
-    --label data --label enhancement \
-    --milestone "Massive dataset rebuild (1989-2026)"
+    --label data --label enhancement
   if [ "$draft" = true ]; then set -- "$@" --draft; fi
   bot pr create "$@"
 fi

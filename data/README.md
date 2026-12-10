@@ -10,6 +10,9 @@ cpu/<manufacturer>/<year>/<consumer|enterprise>/<slug>.json
 gpu/<manufacturer>/<year>/<consumer|enterprise>/<slug>.json
 smartphone/<brand>/<year>/<slug>.json                       # or <year>/<base_model>/<slug>.json
 tablet/<brand>/<year>/<base_model>/<slug>.json              # watch/, pda/, laptop/ and monitor/ are the same
+socket/<slug>.json
+chipset/<manufacturer>/<slug>.json
+standard/<kind>/<slug>.json                                 # kind = form factor, memory speed grade, 80 Plus level, ...
 device_catalog/<brand>/<slug>.json                          # device identities with no known release date
 software/<prefix>/<slug>.json                               # prefix = first two characters of the slug
 website/<prefix>/<slug>.json

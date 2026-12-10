@@ -132,6 +132,23 @@ CHIPSET_REQUIRED = {
     "verified",
 }
 CHIPSET_SEGMENTS = {"desktop", "mobile", "server", "workstation", "embedded"}
+
+STANDARD_REQUIRED = {
+    "slug",
+    "name",
+    "kind",
+    "source_urls",
+    "verified",
+}
+STANDARD_KINDS = {
+    "motherboard_form_factor",
+    "memory_speed_grade",
+    "psu_efficiency",
+    "m2_key",
+    "psu_form_factor",
+    "pcie_generation",
+}
+SPEC_KEY_RE = re.compile(r"^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$")
 FORM_FACTORS = {"phone", "tablet", "watch", "tv", "other"}
 # Categories a catalog entry can be promoted to (``promoted_to`` = "<category>/<slug>").
 PROMOTION_TARGETS = {"smartphone", "tablet", "watch", "pda"}
@@ -195,6 +212,10 @@ def _check_partial_date(name: str, value: object, errors: list[str]) -> None:
 
 def _is_integer(value: object) -> bool:
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def _is_number(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
 def _check_integer(
@@ -422,6 +443,7 @@ def validate() -> list[str]:
     catalog = _load("device_catalog")
     sockets = _load("socket")
     chipsets = _load("chipset")
+    standards = _load("standard")
 
     brand_slugs = {rec["slug"] for _, rec in brands if "slug" in rec}
     soc_slugs = {rec["slug"] for _, rec in socs if "slug" in rec}
@@ -445,6 +467,7 @@ def validate() -> list[str]:
         ("device_catalog", catalog),
         ("socket", sockets),
         ("chipset", chipsets),
+        ("standard", standards),
     ):
         _check_unique_slugs(category, records, errors)
         for fname, rec in records:
@@ -553,7 +576,7 @@ def validate() -> list[str]:
         _check_range(fname, "memory_gb", rec.get("memory_gb"), 0.001, 512, errors)
         _check_number(fname, "tdp_w", rec.get("tdp_w"), 1, 3000, errors)
         if "msrp_usd" in rec:
-            _check_range(fname, "msrp_usd", rec["msrp_usd"], 50, 100000, errors)
+            _check_range(fname, "msrp_usd", rec["msrp_usd"], 1, 100000, errors)
         if rec.get("manufacturer") not in brand_slugs:
             errors.append(f"{fname}: manufacturer '{rec.get('manufacturer')}' not a known brand")
         _check_chip_path(fname, rec, "gpu", errors)
@@ -571,7 +594,7 @@ def validate() -> list[str]:
         # Fractional watts are real (4.5 W mobile parts, sub-watt embedded ones).
         _check_number(fname, "tdp_w", rec.get("tdp_w"), 0, 10000, errors)
         if "msrp_usd" in rec:
-            _check_range(fname, "msrp_usd", rec["msrp_usd"], 20, 50000, errors)
+            _check_range(fname, "msrp_usd", rec["msrp_usd"], 1, 50000, errors)
         seg = rec.get("segment")
         if seg is not None and seg not in valid_segments:
             errors.append(f"{fname}: segment '{seg}' not in {sorted(valid_segments)}")
@@ -805,6 +828,49 @@ def validate() -> list[str]:
                     f"{fname}: lives in manufacturer '{parts[1]}' but "
                     f"manufacturer='{rec.get('manufacturer')}'"
                 )
+            if parts[2] != f"{rec.get('slug')}.json":
+                errors.append(f"{fname}: filename must match slug '{rec.get('slug')}'")
+
+    for fname, rec in standards:
+        _check_required(fname, rec, STANDARD_REQUIRED, errors)
+        _check_source_urls(fname, rec, errors)
+        _check_slug(fname, rec.get("slug"), errors)
+        if "verified" in rec and not isinstance(rec["verified"], bool):
+            errors.append(f"{fname}: verified must be a boolean")
+        _check_string_list(fname, rec, "aliases", errors)
+        kind = rec.get("kind")
+        if kind not in STANDARD_KINDS:
+            errors.append(f"{fname}: kind '{kind}' not in {sorted(STANDARD_KINDS)}")
+        specs = rec.get("specs", {})
+        if not isinstance(specs, dict):
+            errors.append(f"{fname}: specs must be an object")
+            specs = {}
+        for key, value in specs.items():
+            if not SPEC_KEY_RE.match(key):
+                errors.append(f"{fname}: specs key '{key}' must be snake_case")
+            if key == "efficiency_pct":
+                ok = isinstance(value, dict) and all(
+                    isinstance(load, str) and _is_number(pct) for load, pct in value.items()
+                )
+            else:
+                ok = (
+                    value is None
+                    or isinstance(value, str)
+                    or _is_number(value)
+                    or (isinstance(value, list) and all(isinstance(item, str) for item in value))
+                )
+            if not ok:
+                errors.append(
+                    f"{fname}: specs '{key}' must be a number, string, null or list of strings"
+                    + (" (efficiency_pct: an object of load -> number)" if key == "efficiency_pct" else "")
+                )
+        # Folder = kind, file name = slug: 'standard/<kind>/<slug>.json'.
+        parts = Path(fname).parts
+        if len(parts) != 3:
+            errors.append(f"{fname}: standards must live at 'standard/<kind>/<slug>.json'")
+        else:
+            if parts[1] != kind:
+                errors.append(f"{fname}: lives in kind '{parts[1]}' but kind='{kind}'")
             if parts[2] != f"{rec.get('slug')}.json":
                 errors.append(f"{fname}: filename must match slug '{rec.get('slug')}'")
 

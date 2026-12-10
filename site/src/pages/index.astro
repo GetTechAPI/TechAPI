@@ -29,6 +29,8 @@ const endpoints = [
   { label: "/v1/sockets/{slug}", desc: "Socket detail", href: `${apiBase}v1/sockets/lga1700/index.json` },
   { label: "/v1/chipsets", desc: "List all chipsets", href: `${apiBase}v1/chipsets/index.json` },
   { label: "/v1/chipsets/{slug}", desc: "Chipset detail + sockets", href: `${apiBase}v1/chipsets/intel-z790/index.json` },
+  { label: "/v1/standards", desc: "List all hardware standards", href: `${apiBase}v1/standards/index.json` },
+  { label: "/v1/standards/{slug}", desc: "Standard detail + specs", href: `${apiBase}v1/standards/ddr5-6000/index.json` },
   { label: "/v1/software", desc: "List all software", href: `${apiBase}v1/software/index.json` },
   { label: "/v1/websites", desc: "List all websites", href: `${apiBase}v1/websites/index.json` },
   { label: "/v1/device-catalog", desc: "Google Play device catalog", href: `${apiBase}v1/device-catalog/index.json` },
@@ -188,6 +190,7 @@ const endpoints = [
                 <option value="cpus">cpus</option>
                 <option value="sockets">sockets</option>
                 <option value="chipsets">chipsets</option>
+                <option value="standards">standards</option>
                 <option value="brands">brands</option>
               </select>
             </div>

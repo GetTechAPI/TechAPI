@@ -179,7 +179,7 @@ async function loadList(resource) {
 (function stats() {
   const el = document.getElementById("stats");
   if (!el) return;
-  const order = ["cpus", "gpus", "socs", "chipsets", "sockets", "smartphones", "laptops", "tablets", "monitors", "watches", "pdas", "brands", "software", "websites", "device-catalog", "games"];
+  const order = ["cpus", "gpus", "socs", "chipsets", "sockets", "standards", "smartphones", "laptops", "tablets", "monitors", "watches", "pdas", "brands", "software", "websites", "device-catalog", "games"];
   const label = {
     games: "games",
     software: "software",
@@ -196,6 +196,7 @@ async function loadList(resource) {
     cpus: "cpus",
     sockets: "sockets",
     chipsets: "chipsets",
+    standards: "standards",
     brands: "brands",
   };
   getJSON("v1/index.json").then((m) => {
@@ -248,7 +249,7 @@ function countUp(node, target, opts = {}) {
   const listEl = document.getElementById("history-list");
   if (!totalEl || !countsEl || !chartEl || !listEl) return;
 
-  const order = ["cpus", "gpus", "socs", "chipsets", "sockets", "smartphones", "laptops", "tablets", "monitors", "watches", "pdas", "brands", "software", "websites", "device-catalog", "games"];
+  const order = ["cpus", "gpus", "socs", "chipsets", "sockets", "standards", "smartphones", "laptops", "tablets", "monitors", "watches", "pdas", "brands", "software", "websites", "device-catalog", "games"];
   const label = {
     games: "Games",
     software: "Software",
@@ -265,6 +266,7 @@ function countUp(node, target, opts = {}) {
     cpus: "CPUs",
     sockets: "Sockets",
     chipsets: "Chipsets",
+    standards: "Standards",
     brands: "Brands",
     cpu_es: "CPU eng. samples",
   };
@@ -284,6 +286,7 @@ function countUp(node, target, opts = {}) {
     cpus: "cpus",
     sockets: "sockets",
     chipsets: "chipsets",
+    standards: "standards",
     brands: "brands",
     cpu_es: "cpu eng. samples",
   };

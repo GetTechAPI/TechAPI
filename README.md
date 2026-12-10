@@ -55,6 +55,7 @@ November 2026.
 | `gpu` | `gpu/<manufacturer>/<year>/<consumer\|enterprise>/<slug>.json` | 2,864 | `gpu/nvidia/2025/consumer/geforce-rtx-5090.json` |
 | `socket` | `socket/<slug>.json` | 86 | `socket/lga1156.json` |
 | `chipset` | `chipset/<manufacturer>/<slug>.json` | 726 | `chipset/intel/intel-z790.json` |
+| `standard` | `standard/<kind>/<slug>.json` | 141 | `standard/motherboard_form_factor/atx.json` |
 | `smartphone` | `smartphone/<brand>/<year>/<slug>.json` or `smartphone/<brand>/<year>/<base_model>/<slug>.json` | 97,880 | `smartphone/samsung/2025/galaxy-s25.json` |
 | `tablet` | `tablet/<brand>/<year>/<base_model>/<slug>.json` | 3,773 | `tablet/huawei/2020/matepad-t8/matepad-t8.json` |
 | `watch` | `watch/<brand>/<year>/<base_model>/<slug>.json` | 598 | `watch/samsung/2024/galaxy-watch-fe/…` |
@@ -86,6 +87,10 @@ November 2026.
   be `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, as precise as the source; every other
   category keeps the full date. A chipset lists the sockets it supports by
   slug in `sockets`, and each must exist under `socket/`.
+- `standard/` holds PC-building standards taken from tables in English
+  Wikipedia (board and PSU form factors, memory speed grades, 80 Plus levels,
+  M.2 keys, PCIe generations). `<kind>` names the standard and is the folder;
+  the numbers sit in a `specs` object and `source_urls` pins the revision read.
 - A CPU's optional `socket_slug` is the slug of its socket record and must
   exist under `socket/`. The free-text `socket` stays as the source wrote it;
   a CPU whose text names a BGA package, several sockets or a socket without a

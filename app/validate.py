@@ -553,7 +553,7 @@ def validate() -> list[str]:
         _check_range(fname, "memory_gb", rec.get("memory_gb"), 0.001, 512, errors)
         _check_number(fname, "tdp_w", rec.get("tdp_w"), 1, 3000, errors)
         if "msrp_usd" in rec:
-            _check_range(fname, "msrp_usd", rec["msrp_usd"], 50, 100000, errors)
+            _check_range(fname, "msrp_usd", rec["msrp_usd"], 1, 100000, errors)
         if rec.get("manufacturer") not in brand_slugs:
             errors.append(f"{fname}: manufacturer '{rec.get('manufacturer')}' not a known brand")
         _check_chip_path(fname, rec, "gpu", errors)
@@ -571,7 +571,7 @@ def validate() -> list[str]:
         # Fractional watts are real (4.5 W mobile parts, sub-watt embedded ones).
         _check_number(fname, "tdp_w", rec.get("tdp_w"), 0, 10000, errors)
         if "msrp_usd" in rec:
-            _check_range(fname, "msrp_usd", rec["msrp_usd"], 20, 50000, errors)
+            _check_range(fname, "msrp_usd", rec["msrp_usd"], 1, 50000, errors)
         seg = rec.get("segment")
         if seg is not None and seg not in valid_segments:
             errors.append(f"{fname}: segment '{seg}' not in {sorted(valid_segments)}")

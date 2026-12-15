@@ -45,13 +45,18 @@ curl https://gettechapi.github.io/TechAPI/v1/cpus/core-i9-14900k/index.json
 const cpu = await fetch("https://gettechapi.github.io/TechAPI/v1/cpus/core-i9-14900k/index.json").then((r) => r.json());
 ```
 
-The response above is shortened. Three URL shapes cover everything:
+The response above is shortened. A few URL shapes cover everything:
 
 | URL | Returns |
 | --- | --- |
-| `https://gettechapi.github.io/TechAPI/v1/index.json` | Every collection with its record count |
-| `…/v1/<collection>/index.json` | Every record of a collection: `slug` and `name` |
+| `https://gettechapi.github.io/TechAPI/v1/index.json` | Every collection with its record count, and the data release |
+| `…/v1/<collection>/index.json` | Every record of a collection: `slug`, `name` and `url` |
 | `…/v1/<collection>/<slug>/index.json` | One record |
+| `…/v1/<collection>/search.json` | One compact row per record, for searching and filtering |
+| `…/v1/<collection>/all.json` | Every full record of the collection |
+| `…/v1/recent.json` | The 100 most recently changed records |
+
+Every `url` inside a response is a full address you can fetch as it is.
 
 Requests from a browser work: GitHub Pages sends `Access-Control-Allow-Origin: *`.
 
@@ -84,6 +89,18 @@ and engineering-sample CPUs in
 [cpu-engineering-samples](https://github.com/GetTechAPI/cpu-engineering-samples).
 
 ## Downloads
+
+Do not crawl the API record by record. Each collection has two files made for
+bulk use:
+
+| File | Holds | Largest (gzip) |
+| --- | --- | --- |
+| `v1/<collection>/search.json` | `fields` and one array per record: slug, name, brand, year and a few key specs | smartphones, 1.3 MB |
+| `v1/<collection>/all.json` | every full record | device-catalog, 1.5 MB |
+
+`smartphones` is too large for one file: `v1/smartphones/all/index.json` lists
+one file per brand. The manifest gives each collection's `search_url` and
+`bulk_url`.
 
 Every record is also a plain file under [`data/`](data/), so the whole dataset
 is one `git clone` away. A single file at a fixed release can be read through

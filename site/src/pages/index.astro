@@ -9,6 +9,28 @@ const apiRaw = import.meta.env.PUBLIC_API_BASE_URL || raw;
 const apiBase = apiRaw.endsWith("/") ? apiRaw : apiRaw + "/";
 const ghUrl = "https://github.com/GetTechAPI/TechAPI";
 const engineUrl = "https://github.com/GetTechAPI/TechEngine";
+const siteUrl = "https://gettechapi.github.io/TechAPI/";
+const pageTitle = "TechAPI — open data for consumer electronics specs";
+const pageDesc = "A free, open, static dataset of CPU, GPU, SoC, chipset, socket, smartphone, tablet and laptop specs — plus software and websites — with computed scores. No key, no server — just fetch JSON.";
+// schema.org Dataset, so dataset search engines can index the site.
+const datasetLd = {
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  name: "TechAPI",
+  description:
+    "Open dataset of consumer electronics specifications: smartphones, tablets, laptops, monitors, watches, CPUs, GPUs, SoCs, chipsets, sockets and PC-building standards, plus software and websites. One JSON record per product, each citing its sources, served as a static JSON API with no key.",
+  url: siteUrl,
+  license: "https://creativecommons.org/licenses/by-sa/4.0/",
+  isAccessibleForFree: true,
+  keywords: ["hardware specifications", "smartphone specs", "CPU", "GPU", "SoC", "laptop", "open data", "JSON API"],
+  creator: { "@type": "Organization", name: "GTA Foundation", url: "https://github.com/GetTechAPI", sameAs: "https://github.com/GetTechAPI" },
+  temporalCoverage: "1989/..",
+  variableMeasured: ["release date", "CPU cores", "clock speed", "TDP", "memory", "storage", "display size", "battery capacity", "launch price"],
+  distribution: [
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${siteUrl}v1/index.json` },
+    { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://github.com/GetTechAPI/TechAPI/tree/main/data" },
+  ],
+};
 
 const endpoints = [
   { label: "/v1/smartphones", desc: "List all phones", href: `${apiBase}v1/smartphones/index.json` },
@@ -54,8 +76,22 @@ const endpoints = [
       } catch (e) {}
     })();
   </script>
-  <title>TechAPI — open data for consumer electronics specs</title>
-  <meta name="description" content="A free, open, static dataset of CPU, GPU, SoC, chipset, socket, smartphone, tablet and laptop specs — plus software and websites — with computed scores. No key, no server — just fetch JSON." />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDesc} />
+  <link rel="canonical" href={siteUrl} />
+  <link rel="icon" type="image/png" href={`${base}techapi-mark.png`} />
+  <link rel="sitemap" type="application/xml" href={`${base}sitemap.xml`} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="TechAPI" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDesc} />
+  <meta property="og:url" content={siteUrl} />
+  <meta property="og:image" content={`${siteUrl}techapi-mark.png`} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={pageDesc} />
+  <meta name="twitter:image" content={`${siteUrl}techapi-mark.png`} />
+  <script type="application/ld+json" set:html={JSON.stringify(datasetLd)} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -328,7 +364,7 @@ const endpoints = [
         <div class="endcta" data-reveal>
           <span class="kicker" style="justify-content:center">curl gettechapi.github.io/TechAPI/v1/...</span>
           <h2 style="margin-top:18px">Start fetching in one line</h2>
-          <p>No sign-up, no rate limit, no SDK. Point <code>fetch()</code> or <code>curl</code> at a URL and you have structured specs. Code is MIT, data is CC-BY-SA 4.0.</p>
+          <p>No sign-up and no key. Point <code>fetch()</code> or <code>curl</code> at a URL and you have structured specs. The API runs on GitHub Pages, so please cache what you fetch. Code is MIT, data is CC-BY-SA 4.0.</p>
           <div class="hero-cta">
             <a class="btn primary" href={ghUrl} target="_blank" rel="noopener">Get it on GitHub <span class="arr">→</span></a>
             <a class="btn" href="#playground">Back to playground</a>

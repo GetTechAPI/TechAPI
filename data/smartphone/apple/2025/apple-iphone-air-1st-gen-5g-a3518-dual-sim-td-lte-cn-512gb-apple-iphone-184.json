@@ -11,8 +11,10 @@
   "os": "iOS",
   "verified": true,
   "source_urls": [
-    "https://phonedb.net/index.php?m=device&id=25151"
+    "https://phonedb.net/index.php?m=device&id=25151",
+    "https://en.wikipedia.org/wiki/IPhone_Air"
   ],
+  "os_version": "26",
   "storage_options_gb": [
     512
   ],
@@ -21,6 +23,23 @@
     "resolution": "1260x2736",
     "type": "AM-OLED display",
     "ppi": 460
+  },
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 48,
+      "aperture": 1.6
+    },
+    {
+      "type": "selfie",
+      "mp": 18,
+      "aperture": 1.9
+    }
+  ],
+  "dimensions": {
+    "height_mm": 156.2,
+    "width_mm": 74.7,
+    "depth_mm": 5.64
   },
   "market_regions": "Asia",
   "market_countries": "China"

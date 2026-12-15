@@ -28,6 +28,7 @@
     512
   ],
   "display": {
+    "size_inch": 6.3,
     "size": "6.3 inches, 1080 x 2340 pixels, 120 Hz",
     "resolution": "~ 411 PPI",
     "type": "Color Dynamic AMOLED 2X Screen (16M Colors)"
@@ -167,5 +168,32 @@
     "Technical.OS": "Android v16"
   },
   "soc": "exynos-2600",
-  "os_version": "16"
+  "os_version": "16",
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 50,
+      "aperture": 1.8
+    },
+    {
+      "type": "ultrawide",
+      "mp": 12
+    },
+    {
+      "type": "telephoto",
+      "mp": 10,
+      "aperture": 2.4,
+      "optical_zoom": 3
+    },
+    {
+      "type": "selfie",
+      "mp": 12,
+      "aperture": 2.2
+    }
+  ],
+  "dimensions": {
+    "height_mm": 149.6,
+    "width_mm": 71.7,
+    "depth_mm": 7.2
+  }
 }

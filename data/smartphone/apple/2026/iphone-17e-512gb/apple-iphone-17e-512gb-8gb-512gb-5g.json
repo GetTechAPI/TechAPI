@@ -28,6 +28,7 @@
     512
   ],
   "display": {
+    "size_inch": 6.1,
     "size": "6.1 inches, 1170 x 2532 pixels",
     "resolution": "~ 460 PPI",
     "type": "Color Super Retina XDR OLED Screen"
@@ -167,5 +168,22 @@
     "Technical.OS": "iOS v26.3"
   },
   "soc": "apple-a19",
-  "os_version": "26.3"
+  "os_version": "26.3",
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 48,
+      "aperture": 1.6
+    },
+    {
+      "type": "selfie",
+      "mp": 12,
+      "aperture": 1.9
+    }
+  ],
+  "dimensions": {
+    "height_mm": 146.7,
+    "width_mm": 71.5,
+    "depth_mm": 7.8
+  }
 }

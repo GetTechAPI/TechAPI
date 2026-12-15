@@ -3,7 +3,7 @@
   "base_model_slug": "google-pixel-11-pro-xl",
   "name": "Pixel 11 Pro XL",
   "brand": "google",
-  "soc": null,
+  "soc": "google-tensor-g6",
   "release_date": "2026-08-20",
   "ram_gb": null,
   "battery_mah": 5115,
@@ -15,11 +15,39 @@
     "https://en.wikipedia.org/wiki/Google_Pixel",
     "https://en.wikipedia.org/wiki/Pixel_11_Pro"
   ],
+  "storage_options_gb": [
+    256,
+    512,
+    1024
+  ],
   "display": {
     "size_inch": 6.77,
     "resolution": "2992x1344",
     "ppi": 486
   },
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 50,
+      "aperture": 1.68
+    },
+    {
+      "type": "ultrawide",
+      "mp": 48,
+      "aperture": 1.7
+    },
+    {
+      "type": "telephoto",
+      "mp": 48,
+      "aperture": 2.8,
+      "optical_zoom": 5
+    },
+    {
+      "type": "selfie",
+      "mp": 42,
+      "aperture": 2.2
+    }
+  ],
   "dimensions": {
     "height_mm": 162.7,
     "width_mm": 76.5,

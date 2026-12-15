@@ -15,6 +15,7 @@
     "https://storage.googleapis.com/play_public/supported_devices.csv",
     "https://en.wikipedia.org/wiki/Samsung_Galaxy_Z_Fold_7"
   ],
+  "os_version": "16",
   "storage_options_gb": [
     256
   ],
@@ -23,6 +24,36 @@
     "resolution": "1080x2520",
     "type": "AM-OLED display",
     "ppi": 423
+  },
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 200,
+      "aperture": 1.7,
+      "ois": true
+    },
+    {
+      "type": "ultrawide",
+      "mp": 12,
+      "aperture": 2.2
+    },
+    {
+      "type": "telephoto",
+      "mp": 10,
+      "aperture": 2.4,
+      "ois": true,
+      "optical_zoom": 3
+    },
+    {
+      "type": "selfie",
+      "mp": 10,
+      "aperture": 2.2
+    }
+  ],
+  "dimensions": {
+    "height_mm": 158.4,
+    "width_mm": 143.2,
+    "depth_mm": 4.2
   },
   "market_regions": "North America",
   "market_countries": "USA",

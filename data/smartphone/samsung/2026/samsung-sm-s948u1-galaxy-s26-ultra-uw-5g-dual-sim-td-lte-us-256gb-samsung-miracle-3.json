@@ -13,8 +13,10 @@
   "source_urls": [
     "https://phonedb.net/index.php?m=device&id=25679",
     "https://storage.googleapis.com/play_public/supported_devices.csv",
-    "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26_Ultra"
+    "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26_Ultra",
+    "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26"
   ],
+  "os_version": "16",
   "storage_options_gb": [
     256
   ],
@@ -23,6 +25,39 @@
     "resolution": "1440x3120",
     "type": "AM-OLED display",
     "ppi": 499
+  },
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 200,
+      "aperture": 1.4
+    },
+    {
+      "type": "ultrawide",
+      "mp": 50
+    },
+    {
+      "type": "telephoto",
+      "mp": 10,
+      "aperture": 2.4,
+      "optical_zoom": 3
+    },
+    {
+      "type": "telephoto",
+      "mp": 50,
+      "aperture": 2.9,
+      "optical_zoom": 5
+    },
+    {
+      "type": "selfie",
+      "mp": 12,
+      "aperture": 2.2
+    }
+  ],
+  "dimensions": {
+    "height_mm": 163.6,
+    "width_mm": 78.1,
+    "depth_mm": 7.9
   },
   "market_regions": "Central America , North America",
   "market_countries": "Puerto Rico , USA",

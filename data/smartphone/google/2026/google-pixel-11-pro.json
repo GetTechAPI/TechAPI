@@ -15,11 +15,39 @@
     "https://en.wikipedia.org/wiki/Google_Pixel",
     "https://en.wikipedia.org/wiki/Pixel_11_Pro"
   ],
+  "storage_options_gb": [
+    256,
+    512,
+    1024
+  ],
   "display": {
     "size_inch": 6.34,
     "resolution": "2856x1280",
     "ppi": 495
   },
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 50,
+      "aperture": 1.68
+    },
+    {
+      "type": "ultrawide",
+      "mp": 48,
+      "aperture": 1.7
+    },
+    {
+      "type": "telephoto",
+      "mp": 48,
+      "aperture": 2.8,
+      "optical_zoom": 5
+    },
+    {
+      "type": "selfie",
+      "mp": 42,
+      "aperture": 2.2
+    }
+  ],
   "dimensions": {
     "height_mm": 152.7,
     "width_mm": 71.9,

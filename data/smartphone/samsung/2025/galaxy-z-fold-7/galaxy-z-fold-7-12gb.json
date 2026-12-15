@@ -3,10 +3,11 @@
   "base_model_slug": "galaxy-z-fold-7",
   "name": "Samsung Galaxy Z Fold 7 (12 GB RAM)",
   "brand": "samsung",
-  "soc": null,
+  "soc": "snapdragon-8-elite",
   "release_date": "2025-07-25",
   "ram_gb": 12,
   "battery_mah": 4400,
+  "weight_g": 215.0,
   "os": "Android",
   "os_version": "16",
   "verified": true,
@@ -15,8 +16,39 @@
     "https://www.samsung.com/global/galaxy/galaxy-z-fold7/specs/"
   ],
   "display": {
+    "size_inch": 8.0,
     "resolution": "1968x2184",
     "ppi": 368
+  },
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 200,
+      "aperture": 1.7,
+      "ois": true
+    },
+    {
+      "type": "ultrawide",
+      "mp": 12,
+      "aperture": 2.2
+    },
+    {
+      "type": "telephoto",
+      "mp": 10,
+      "aperture": 2.4,
+      "ois": true,
+      "optical_zoom": 3
+    },
+    {
+      "type": "selfie",
+      "mp": 10,
+      "aperture": 2.2
+    }
+  ],
+  "dimensions": {
+    "height_mm": 158.4,
+    "width_mm": 143.2,
+    "depth_mm": 4.2
   },
   "model_numbers": [
     "SM-F966"

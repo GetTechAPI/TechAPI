@@ -9,7 +9,8 @@
   "battery_mah": 4300,
   "weight_g": 180.0,
   "display": {
-    "size_inch": 6.9
+    "size_inch": 6.9,
+    "resolution": "2520x1080"
   },
   "os": "Android",
   "os_version": "17",
@@ -21,6 +22,29 @@
     256,
     512
   ],
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 50,
+      "aperture": 1.8,
+      "ois": true
+    },
+    {
+      "type": "ultrawide",
+      "mp": 12,
+      "aperture": 2.2
+    },
+    {
+      "type": "selfie",
+      "mp": 10,
+      "aperture": 2.2
+    }
+  ],
+  "dimensions": {
+    "height_mm": 166.9,
+    "width_mm": 75.4,
+    "depth_mm": 6.1
+  },
   "model_numbers": [
     "SM-F776x"
   ]

@@ -28,6 +28,7 @@
     512
   ],
   "display": {
+    "size_inch": 6.9,
     "size": "6.9 inches, 1080 x 2520 pixels, 120 Hz",
     "resolution": "~ 397 PPI",
     "type": "Color LTPO AMOLED Screen (16M Colors)"
@@ -167,5 +168,28 @@
     "Technical.OS": "Android v16"
   },
   "soc": "exynos-2500",
-  "os_version": "16"
+  "os_version": "16",
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 50,
+      "aperture": 1.8,
+      "ois": true
+    },
+    {
+      "type": "ultrawide",
+      "mp": 12,
+      "aperture": 2.2
+    },
+    {
+      "type": "selfie",
+      "mp": 10,
+      "aperture": 2.2
+    }
+  ],
+  "dimensions": {
+    "height_mm": 166.7,
+    "width_mm": 75.2,
+    "depth_mm": 6.5
+  }
 }

@@ -19,7 +19,7 @@ website/<prefix>/<slug>.json
 _verify/                                                    # not records: see below
 ```
 
-The [root README](../README.md#layout) has the same table with file counts and
+The [root README](../README.md#data) has the same table with file counts and
 an example for each category.
 
 The `consumer` / `enterprise` folder is a coarse split. For GPUs:

@@ -11,15 +11,158 @@
 
 <p align="center">
   <a href="https://github.com/GetTechAPI/TechAPI/actions/workflows/pages.yml"><img src="https://github.com/GetTechAPI/TechAPI/actions/workflows/pages.yml/badge.svg" alt="pages"></a>
+  <a href="https://github.com/GetTechAPI/TechAPI/releases/latest"><img src="https://img.shields.io/github/v/release/GetTechAPI/TechAPI?label=data" alt="latest data release"></a>
   &nbsp;Data: <strong>CC-BY-SA 4.0</strong>
 </p>
 
-This repo holds the curated **dataset** and the **public site** (Astro intro +
-playground). The API server, ingestion crawlers, coverage checks, and the
-static-dump generator live in
-[**TechEngine**](https://github.com/GetTechAPI/TechEngine).
+**227,283 records** in 16 collections, **105,085 checked against the source they cite** · last release 2026-12-11 ·
+[site and playground](https://gettechapi.github.io/TechAPI/) · [API reference](https://gettechapi.github.io/TechAPI/docs/)
 
-## Layout
+## Quick start
+
+No key and no sign-up. The API is static JSON on GitHub Pages:
+
+```bash
+curl https://gettechapi.github.io/TechAPI/v1/cpus/core-i9-14900k/index.json
+```
+
+```json
+{
+  "slug": "core-i9-14900k",
+  "name": "Intel Core i9-14900K",
+  "release_date": "2023-10-17",
+  "socket_slug": "lga1700",
+  "cores": 24,
+  "threads": 32,
+  "tdp_w": 125,
+  "msrp_usd": 589,
+  "verified": true,
+  "source_urls": ["https://en.wikipedia.org/wiki/List_of_Intel_processors#Raptor_Lake_Refresh", "…"]
+}
+```
+
+```js
+const cpu = await fetch("https://gettechapi.github.io/TechAPI/v1/cpus/core-i9-14900k/index.json").then((r) => r.json());
+```
+
+The response above is shortened. Three URL shapes cover everything:
+
+| URL | Returns |
+| --- | --- |
+| `https://gettechapi.github.io/TechAPI/v1/index.json` | Every collection with its record count |
+| `…/v1/<collection>/index.json` | Every record of a collection: `slug` and `name` |
+| `…/v1/<collection>/<slug>/index.json` | One record |
+
+Requests from a browser work: GitHub Pages sends `Access-Control-Allow-Origin: *`.
+
+## Collections
+
+| Collection | What it holds | Records | Verified |
+| --- | --- | ---: | ---: |
+| [`/v1/cpus`](https://gettechapi.github.io/TechAPI/v1/cpus/index.json) | Desktop, laptop and server processors | 6,437 | 95% |
+| [`/v1/gpus`](https://gettechapi.github.io/TechAPI/v1/gpus/index.json) | Graphics chips | 2,864 | 75% |
+| [`/v1/socs`](https://gettechapi.github.io/TechAPI/v1/socs/index.json) | Mobile systems-on-chip | 1,449 | 50% |
+| [`/v1/sockets`](https://gettechapi.github.io/TechAPI/v1/sockets/index.json) | CPU sockets | 86 | 95% |
+| [`/v1/chipsets`](https://gettechapi.github.io/TechAPI/v1/chipsets/index.json) | Motherboard chipsets | 726 | 80% |
+| [`/v1/standards`](https://gettechapi.github.io/TechAPI/v1/standards/index.json) | PC-building standards (form factors, memory grades, 80 Plus, M.2, PCIe) | 141 | 0% |
+| [`/v1/smartphones`](https://gettechapi.github.io/TechAPI/v1/smartphones/index.json) | Phones, one record per variant | 97,880 | 27% |
+| [`/v1/tablets`](https://gettechapi.github.io/TechAPI/v1/tablets/index.json) | Tablets | 3,773 | 25% |
+| [`/v1/laptops`](https://gettechapi.github.io/TechAPI/v1/laptops/index.json) | Laptops | 6,514 | 16% |
+| [`/v1/monitors`](https://gettechapi.github.io/TechAPI/v1/monitors/index.json) | Monitors | 440 | 8% |
+| [`/v1/watches`](https://gettechapi.github.io/TechAPI/v1/watches/index.json) | Smartwatches | 598 | 31% |
+| [`/v1/pdas`](https://gettechapi.github.io/TechAPI/v1/pdas/index.json) | PDAs | 470 | 23% |
+| [`/v1/brands`](https://gettechapi.github.io/TechAPI/v1/brands/index.json) | Manufacturers | 3,117 | 6% |
+| [`/v1/software`](https://gettechapi.github.io/TechAPI/v1/software/index.json) | Software titles | 42,492 | 67% |
+| [`/v1/websites`](https://gettechapi.github.io/TechAPI/v1/websites/index.json) | Websites | 39,930 | 94% |
+| [`/v1/device-catalog`](https://gettechapi.github.io/TechAPI/v1/device-catalog/index.json) | Device model numbers and codenames | 20,366 | 0% |
+| **Total** | | **227,283** | **46%** |
+
+"Verified" means the record was compared with the source it cites and at least
+two fields agree and none conflicts. A value no source states is `null`, never
+a guess. Video games live in [game-catalog](https://github.com/GetTechAPI/game-catalog)
+and engineering-sample CPUs in
+[cpu-engineering-samples](https://github.com/GetTechAPI/cpu-engineering-samples).
+
+## Downloads
+
+Every record is also a plain file under [`data/`](data/), so the whole dataset
+is one `git clone` away. A single file at a fixed release can be read through
+jsDelivr or raw GitHub:
+
+```text
+https://cdn.jsdelivr.net/gh/GetTechAPI/TechAPI@<release tag>/data/socket/lga1700.json
+https://raw.githubusercontent.com/GetTechAPI/TechAPI/<release tag>/data/socket/lga1700.json
+```
+
+Use these as a fallback when GitHub Pages is unreachable. The path of each
+category is listed under [Data](#data) below.
+
+## Stability and versioning
+
+- The `v1` URL shapes above stay.
+- A slug is never reused for a different product. Slugs that are removed or
+  renamed are listed in the notes of the [release](https://github.com/GetTechAPI/TechAPI/releases) that removes them.
+- Fields can be added in any release. A field is removed, or changes meaning,
+  only in a new major version.
+- Each release is tagged `data-YYYY.MM.DD`.
+
+The full policy is in [`VERSIONING.md`](VERSIONING.md).
+
+## Found a wrong spec?
+
+[Open a data correction](https://github.com/GetTechAPI/TechAPI/issues/new?template=data_correction.yml)
+with the record's slug, the right value and a source. To ask for a missing
+device, use [data addition](https://github.com/GetTechAPI/TechAPI/issues/new?template=data_addition.yml).
+We aim to answer within a day.
+
+## Projects using the data
+
+Built something with TechAPI? Tell us in
+[Show and tell](https://github.com/GetTechAPI/TechAPI/discussions/categories/show-and-tell)
+and we will list it here.
+
+## Fair use
+
+There is no key and no rate limit of our own, but the API runs on GitHub
+Pages, which has bandwidth limits. Please cache what you fetch, and clone the
+repository if you need more than a few thousand records.
+
+## Licence and attribution
+
+Data is licensed **CC-BY-SA 4.0** (see [`data/LICENSE.md`](data/LICENSE.md)):
+attribute and share alike. A line you can copy:
+
+```text
+Data from TechAPI (https://github.com/GetTechAPI/TechAPI), CC BY-SA 4.0
+```
+
+The bundled validator code is [MIT](LICENSE).
+
+## Related repositories
+
+| Repository | What it holds |
+| --- | --- |
+| [TechEngine](https://github.com/GetTechAPI/TechEngine) | The engine pinned here as a submodule: validation, the static API generator, the collectors and the verification tiers. |
+| [game-catalog](https://github.com/GetTechAPI/game-catalog) | Video game records. They moved out of this repo in September 2026; `site/public/v1/games/index.json` points there. |
+| [cpu-engineering-samples](https://github.com/GetTechAPI/cpu-engineering-samples) | Engineering-sample CPUs, kept apart from the retail CPUs in `data/cpu/`. |
+| [TechMachine](https://github.com/GetTechAPI/TechMachine) | The organisation's repository health check and the scaffolder for new satellite data repos. |
+
+## Contributing
+
+Open a PR **against `develop`** with the new or updated JSON file. That is also
+the default branch, so a PR from a fork targets it automatically. The PR
+template walks through what to include, and the validator must pass. Every
+record, in every category, must include `source_urls` with at least one
+canonical reference (vendor product page, Wikipedia infobox, datasheet). The
+organisation's [contributing guide](https://github.com/GetTechAPI/.github/blob/main/CONTRIBUTING.md)
+has the rest.
+
+## For maintainers
+
+This repository holds the curated **dataset** and the **public site** (Astro
+intro and playground). The API server, the collectors, the verification tools
+and the static-dump generator live in
+[**TechEngine**](https://github.com/GetTechAPI/TechEngine).
 
 ### Repository map
 
@@ -45,7 +188,7 @@ TechEngine/   # the engine, a submodule pinned to one commit: full validator,
 
 Every record is one JSON file named `<slug>.json`. Folder names are singular,
 slugs are kebab-case and unique within their category. Counts are as of
-November 2026.
+the 2026-12-11 release.
 
 | Category | Path under `data/` | Files | Example |
 | --- | --- | ---: | --- |
@@ -122,7 +265,7 @@ bash .github/scripts/build-api.sh        # validates, then writes site/public/v1
 cd site && npm ci && npm run dev
 ```
 
-## Self-Check
+### Self-check
 
 A lightweight bundled validator lives at `app/validate.py`:
 
@@ -164,7 +307,7 @@ prints the one-time login command if it is missing.
 Each task keeps one open PR on a fixed `collect/*` branch, updated in place by
 later runs. Collection never runs on a schedule.
 
-## Branching
+### Branching
 
 This repo follows git-flow:
 
@@ -177,26 +320,3 @@ This repo follows git-flow:
 A release is a PR from `develop` to `main`; merging it deploys the site.
 The TechEngine pin and the pinned action SHAs are bumped by hand, in a PR into
 `develop` that pr-checks validates like any other; Dependabot is not used.
-
-## Related repositories
-
-| Repository | What it holds |
-| --- | --- |
-| [TechEngine](https://github.com/GetTechAPI/TechEngine) | The engine pinned here as a submodule: validation, the static API generator, the collectors and the verification tiers. |
-| [game-catalog](https://github.com/GetTechAPI/game-catalog) | Video game records. They moved out of this repo in September 2026; `site/public/v1/games/index.json` points there. |
-| [cpu-engineering-samples](https://github.com/GetTechAPI/cpu-engineering-samples) | Engineering-sample CPUs, kept apart from the retail CPUs in `data/cpu/`. |
-| [TechMachine](https://github.com/GetTechAPI/TechMachine) | The organisation's repository health check and the scaffolder for new satellite data repos. |
-
-## Contributing
-
-Open a PR **against `develop`** with the new/updated JSON file — that is also
-the default branch, so a PR from a fork targets it automatically. The PR
-template walks through what to include, and the validator must pass. Every
-record, in every category, must include `source_urls` with at least one
-canonical reference (vendor product page, Wikipedia infobox, datasheet).
-
-## License
-
-Data is licensed **CC-BY-SA 4.0**; attribute "Data from TechAPI" and share alike
-(see [`data/LICENSE.md`](data/LICENSE.md)).
-The bundled validator code is [MIT](LICENSE).

@@ -10,7 +10,10 @@ How to read it:
 - `v1/<collection>/index.json` lists every record of a collection as `slug` and `name`.
 - `v1/<collection>/<slug>/index.json` is one record. Example: `v1/cpus/core-i9-14900k/index.json`.
 - Collections: `cpus`, `gpus`, `socs`, `sockets`, `chipsets`, `standards`, `smartphones`, `tablets`, `laptops`, `monitors`, `watches`, `pdas`, `brands`, `software`, `websites`, `device-catalog`.
-- Every path ends in `/index.json`. There are no query parameters: the API is static files.
+- `v1/<collection>/search.json` has one compact row per record (`fields` names the columns): use it to find or filter records instead of fetching them one by one.
+- `v1/<collection>/all.json` has every full record of a collection. `smartphones` is split by brand: see `v1/smartphones/all/index.json`.
+- `v1/recent.json` lists the 100 most recently changed records.
+- Every `url` in a response is a full address. Record paths end in `/index.json`. There are no query parameters: the API is static files.
 - A value no source states is `null`. `verified: true` means the record was compared with the source it cites. `source_urls` lists the sources.
 - When you use the data, attribute it: "Data from TechAPI (https://github.com/GetTechAPI/TechAPI), CC BY-SA 4.0".
 - Cache responses. For more than a few thousand records, clone the repository instead.

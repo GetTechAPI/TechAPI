@@ -11,6 +11,12 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 export TECHAPI_DATA_DIR="$PWD/data"
 
+# The dump writes links that open as written, so it needs the address the site
+# is served from, and it stamps the manifest with the data release: the UTC
+# date of the commit being built, as in the release tag data-YYYY.MM.DD.
+export TECHAPI_BASE_URL="${TECHAPI_BASE_URL:-https://gettechapi.github.io/TechAPI}"
+export TECHAPI_DATA_VERSION="${TECHAPI_DATA_VERSION:-data-$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y.%m.%d)}"
+
 # Engine steps run with every proxy pointed at a closed local port, so a
 # future engine change cannot make this job reach third-party sites.
 offline() {

@@ -28,6 +28,7 @@
     512
   ],
   "display": {
+    "size_inch": 6.5,
     "size": "6.5 inches, 1260 x 2736 pixels",
     "resolution": "~ 460 PPI",
     "type": "Color OLED Screen (1B Colors)"
@@ -167,5 +168,22 @@
     "Technical.OS": "iOS v26"
   },
   "soc": "apple-a19-pro",
-  "os_version": "26"
+  "os_version": "26",
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 48,
+      "aperture": 1.6
+    },
+    {
+      "type": "selfie",
+      "mp": 18,
+      "aperture": 1.9
+    }
+  ],
+  "dimensions": {
+    "height_mm": 156.2,
+    "width_mm": 74.7,
+    "depth_mm": 5.64
+  }
 }

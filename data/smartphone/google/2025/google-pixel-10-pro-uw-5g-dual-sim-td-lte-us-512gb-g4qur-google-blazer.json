@@ -15,6 +15,7 @@
     "https://storage.googleapis.com/play_public/supported_devices.csv",
     "https://en.wikipedia.org/wiki/Pixel_10_Pro"
   ],
+  "os_version": "16",
   "storage_options_gb": [
     512
   ],
@@ -23,6 +24,34 @@
     "resolution": "1280x2856",
     "type": "AM-OLED display",
     "ppi": 494
+  },
+  "cameras": [
+    {
+      "type": "main",
+      "mp": 50,
+      "aperture": 1.68
+    },
+    {
+      "type": "ultrawide",
+      "mp": 48,
+      "aperture": 1.7
+    },
+    {
+      "type": "telephoto",
+      "mp": 48,
+      "aperture": 2.8,
+      "optical_zoom": 5
+    },
+    {
+      "type": "selfie",
+      "mp": 42,
+      "aperture": 2.2
+    }
+  ],
+  "dimensions": {
+    "height_mm": 152.8,
+    "width_mm": 72.0,
+    "depth_mm": 8.6
   },
   "market_regions": "North America",
   "market_countries": "USA",

@@ -1,0 +1,35 @@
+# TechAPI
+
+> Open dataset of consumer electronics specs (phones, tablets, laptops, CPUs, GPUs, SoCs, chipsets, sockets and more), served as static JSON. No key, no sign-up. Data is CC BY-SA 4.0.
+
+Base URL: https://gettechapi.github.io/TechAPI/
+
+How to read it:
+
+- `v1/index.json` lists every collection with its record count.
+- `v1/<collection>/index.json` lists every record of a collection as `slug` and `name`.
+- `v1/<collection>/<slug>/index.json` is one record. Example: `v1/cpus/core-i9-14900k/index.json`.
+- Collections: `cpus`, `gpus`, `socs`, `sockets`, `chipsets`, `standards`, `smartphones`, `tablets`, `laptops`, `monitors`, `watches`, `pdas`, `brands`, `software`, `websites`, `device-catalog`.
+- Every path ends in `/index.json`. There are no query parameters: the API is static files.
+- A value no source states is `null`. `verified: true` means the record was compared with the source it cites. `source_urls` lists the sources.
+- When you use the data, attribute it: "Data from TechAPI (https://github.com/GetTechAPI/TechAPI), CC BY-SA 4.0".
+- Cache responses. For more than a few thousand records, clone the repository instead.
+
+## Docs
+
+- [Site and playground](https://gettechapi.github.io/TechAPI/): try a request in the browser
+- [API reference](https://gettechapi.github.io/TechAPI/docs/): the OpenAPI description
+- [README](https://github.com/GetTechAPI/TechAPI/blob/develop/README.md): quick start, collections and the layout of the source files
+- [Versioning](https://github.com/GetTechAPI/TechAPI/blob/develop/VERSIONING.md): what stays stable, how to pin a release
+
+## Data
+
+- [Manifest](https://gettechapi.github.io/TechAPI/v1/index.json): collections and counts
+- [Verification status](https://gettechapi.github.io/TechAPI/v1/verification.json): how many records are verified, per collection
+- [Source files](https://github.com/GetTechAPI/TechAPI/tree/develop/data): one JSON file per record
+- [Releases](https://github.com/GetTechAPI/TechAPI/releases): what each release added, removed and corrected
+
+## Policies
+
+- [Licence](https://github.com/GetTechAPI/TechAPI/blob/develop/data/LICENSE.md): CC BY-SA 4.0 for data, MIT for code
+- [Report a wrong spec](https://github.com/GetTechAPI/TechAPI/issues/new?template=data_correction.yml)

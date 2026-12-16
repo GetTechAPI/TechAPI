@@ -5,7 +5,8 @@ TechAPI is a dataset. This page says what you can rely on when you build on it.
 ## Releases
 
 - A release is a merge of `develop` into `main`. The public API is rebuilt from `main`.
-- Each release is tagged `data-YYYY.MM.DD` and has notes under
+- Each release is tagged `data-YYYY.MM.DD` (a second release on the same day is
+  `data-YYYY.MM.DD.2`) and has notes under
   [Releases](https://github.com/GetTechAPI/TechAPI/releases) with these sections:
   Additions, Removals, Corrections and Statistics.
 - Releases happen when there is something to publish, about every two weeks.

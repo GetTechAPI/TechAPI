@@ -15,7 +15,21 @@ export TECHAPI_DATA_DIR="$PWD/data"
 # is served from, and it stamps the manifest with the data release: the UTC
 # date of the commit being built, as in the release tag data-YYYY.MM.DD.
 export TECHAPI_BASE_URL="${TECHAPI_BASE_URL:-https://gettechapi.github.io/TechAPI}"
-export TECHAPI_DATA_VERSION="${TECHAPI_DATA_VERSION:-data-$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y.%m.%d)}"
+# A release already tagged on this commit keeps its name. A second release on
+# the same UTC day gets a suffix (data-2026.12.16.2), so two different states of
+# the data never share a version.
+data_version() {
+  local day head tags
+  day="data-$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y.%m.%d)"
+  head=$(git rev-parse HEAD)
+  tags=$(git ls-remote --tags origin "refs/tags/${day}*" 2>/dev/null | grep -v '\^{}' || true)
+  if [ -z "$tags" ]; then echo "$day"; return; fi
+  if printf '%s\n' "$tags" | grep -q "^$head"; then
+    printf '%s\n' "$tags" | grep "^$head" | head -1 | sed 's#.*refs/tags/##'; return
+  fi
+  echo "$day.$(( $(printf '%s\n' "$tags" | wc -l) + 1 ))"
+}
+export TECHAPI_DATA_VERSION="${TECHAPI_DATA_VERSION:-$(data_version)}"
 
 # Engine steps run with every proxy pointed at a closed local port, so a
 # future engine change cannot make this job reach third-party sites.

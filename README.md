@@ -125,6 +125,13 @@ category is listed under [Data](#data) below.
 
 The full policy is in [`VERSIONING.md`](VERSIONING.md).
 
+## Fields
+
+Every field of every collection, with its type, unit and meaning, and what the
+scores mean, is described in the engine's
+[field reference](https://github.com/GetTechAPI/TechEngine/blob/main/docs/FIELDS.md).
+The same descriptions appear in the [API reference](https://gettechapi.github.io/TechAPI/docs/).
+
 ## Found a wrong spec?
 
 [Open a data correction](https://github.com/GetTechAPI/TechAPI/issues/new?template=data_correction.yml)

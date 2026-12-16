@@ -106,6 +106,7 @@ const endpoints = [
         <img class="brand-mark" src={`${base}techapi-mark.png`} alt="" aria-hidden="true" />TechAPI<span class="cursor" aria-hidden="true"></span>
       </a>
       <div class="nav-links">
+        <a href="#search">search</a>
         <a href="#history">history</a>
         <a href="#playground">playground</a>
         <a href="#featured">devices</a>
@@ -135,7 +136,7 @@ const endpoints = [
         </h1>
         <p class="tagline">Structured specs &amp; computed scores for CPUs, GPUs, SoCs, chipsets, phones and laptops — served as plain static JSON. Free and open.</p>
         <div class="hero-cta">
-          <a class="btn primary" href="#history">View dataset history <span class="arr">→</span></a>
+          <a class="btn primary" href="#search">Search the data <span class="arr">→</span></a>
           <a class="btn" href="#playground">Open Playground</a>
           <a class="btn" href={`${base}docs`}>Read the docs</a>
         </div>
@@ -165,6 +166,65 @@ const endpoints = [
   </header>
 
   <main>
+    <!-- ─────────────── SEARCH ─────────────── -->
+    <section class="block" id="search">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="kicker">Find a record</span>
+            <h2 style="margin-top:14px">Search, filter, compare</h2>
+            <p class="sec-sub">One small file per collection holds every record's name and key specs. Type to filter it, open a record, or tick two to compare them side by side.</p>
+          </div>
+          <span class="num">GET /v1/{"{collection}"}/search.json</span>
+        </div>
+
+        <div class="pg" data-reveal>
+          <div class="pg-controls">
+            <div class="field">
+              <label for="sr-collection">Collection</label>
+              <select id="sr-collection">
+                <option value="smartphones">smartphones</option>
+                <option value="tablets">tablets</option>
+                <option value="laptops">laptops</option>
+                <option value="cpus">cpus</option>
+                <option value="gpus">gpus</option>
+                <option value="socs">socs</option>
+                <option value="monitors">monitors</option>
+                <option value="watches">watches</option>
+                <option value="sockets">sockets</option>
+                <option value="chipsets">chipsets</option>
+                <option value="standards">standards</option>
+                <option value="brands">brands</option>
+              </select>
+            </div>
+            <div class="field grow">
+              <label for="sr-q">Name contains</label>
+              <input id="sr-q" autocomplete="off" spellcheck="false" placeholder="galaxy s26" />
+            </div>
+            <div class="field">
+              <label for="sr-brand">Brand</label>
+              <select id="sr-brand"><option value="">any</option></select>
+            </div>
+            <div class="field">
+              <label for="sr-year">Year</label>
+              <select id="sr-year"><option value="">any</option></select>
+            </div>
+          </div>
+          <div class="pg-reqline">
+            <span id="sr-status" class="status">Loading…</span>
+            <span class="spacer"></span>
+            <button id="sr-compare" class="copy" disabled>Compare (0/2)</button>
+          </div>
+          <div class="sr-scroll">
+            <table class="sr-table" id="sr-table" aria-live="polite"></table>
+          </div>
+          <div class="sr-scroll" id="sr-cmp-wrap" hidden>
+            <table class="sr-table sr-cmp" id="sr-cmp"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- HISTORY -->
     <section class="block" id="history">
       <div class="wrap">

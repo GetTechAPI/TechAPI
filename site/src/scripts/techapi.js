@@ -674,6 +674,170 @@ if (resSel) populateSlugs("smartphones").then((items) => {
 });
 
 /* ============================================================
+   SEARCH — filters one collection's search.json in the browser
+   ============================================================ */
+(function search() {
+  const colSel = document.getElementById("sr-collection");
+  if (!colSel) return;
+  const qIn = document.getElementById("sr-q");
+  const brandSel = document.getElementById("sr-brand");
+  const yearSel = document.getElementById("sr-year");
+  const statusNode = document.getElementById("sr-status");
+  const table = document.getElementById("sr-table");
+  const cmpBtn = document.getElementById("sr-compare");
+  const cmpWrap = document.getElementById("sr-cmp-wrap");
+  const cmpTable = document.getElementById("sr-cmp");
+  const LIMIT = 50;
+  const cache = {};
+  let data = null;          // { fields, rows } of the current collection
+  let picked = [];          // up to two slugs to compare
+  let token = 0;
+
+  const load = (collection) => (cache[collection] ||= getJSON(`v1/${collection}/search.json`));
+  const cell = (v) => v == null ? '<td class="nil">—</td>'
+    : `<td>${esc(Array.isArray(v) ? v.join(" / ") : v)}</td>`;
+  const options = (values) => '<option value="">any</option>' +
+    values.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+
+  function updateCompare() {
+    cmpBtn.textContent = `Compare (${picked.length}/2)`;
+    cmpBtn.disabled = picked.length !== 2;
+  }
+
+  function render() {
+    if (!data) return;
+    const f = data.fields;
+    const iName = f.indexOf("name"), iSlug = f.indexOf("slug"), iBrand = f.indexOf("brand"), iYear = f.indexOf("year");
+    const words = qIn.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const brand = brandSel.value, year = yearSel.value;
+    const hits = [];
+    let total = 0;
+    for (const row of data.rows) {
+      if (brand && row[iBrand] !== brand) continue;
+      if (year && String(row[iYear]) !== year) continue;
+      if (words.length) {
+        const hay = (String(row[iName]) + " " + row[iSlug]).toLowerCase();
+        if (!words.every((w) => hay.includes(w))) continue;
+      }
+      total++;
+      if (hits.length < LIMIT) hits.push(row);
+    }
+    statusNode.textContent = total > LIMIT
+      ? `${total.toLocaleString()} records match · showing the first ${LIMIT}`
+      : `${total.toLocaleString()} record${total === 1 ? "" : "s"} match`;
+    statusNode.className = "status ok";
+    if (!hits.length) {
+      table.innerHTML = '<tbody><tr><td class="sr-empty">Nothing matches. Try fewer words or another collection.</td></tr></tbody>';
+      return;
+    }
+    const cols = f.map((name, i) => ({ name, i })).filter((c) => c.name !== "slug");
+    const head = "<tr><th></th>" + cols.map((c) => `<th>${esc(c.name.replace(/_/g, " "))}</th>`).join("") + "</tr>";
+    const body = hits.map((row) => {
+      const slug = row[iSlug];
+      const tick = `<td><input type="checkbox" data-slug="${esc(slug)}" aria-label="Compare ${esc(row[iName])}"${picked.includes(slug) ? " checked" : ""}></td>`;
+      return "<tr>" + tick + cols.map((c) => c.name === "name"
+        ? `<td class="name"><a href="#playground" data-open="${esc(slug)}">${esc(row[c.i])}</a></td>`
+        : cell(row[c.i])).join("") + "</tr>";
+    }).join("");
+    table.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+  }
+
+  async function change() {
+    const mine = ++token;
+    const collection = colSel.value;
+    statusNode.textContent = "Loading…"; statusNode.className = "status pending";
+    picked = []; updateCompare(); cmpWrap.hidden = true;
+    try {
+      const d = await load(collection);
+      if (mine !== token) return;
+      data = d;
+      const iBrand = d.fields.indexOf("brand"), iYear = d.fields.indexOf("year");
+      const brands = new Set(), years = new Set();
+      for (const row of d.rows) {
+        if (row[iBrand] != null) brands.add(row[iBrand]);
+        if (row[iYear] != null) years.add(row[iYear]);
+      }
+      brandSel.innerHTML = options([...brands].sort());
+      yearSel.innerHTML = options([...years].sort((a, b) => b - a));
+      render();
+    } catch {
+      if (mine !== token) return;
+      data = null; table.innerHTML = "";
+      statusNode.textContent = "search file unavailable"; statusNode.className = "status err";
+    }
+  }
+
+  // A record's scalar fields, side by side; nested objects are flattened one level.
+  function flatten(rec) {
+    const out = {};
+    for (const [k, v] of Object.entries(rec)) {
+      if (["id", "url", "created_at", "updated_at", "source_urls", "score"].includes(k)) continue;
+      if (v && typeof v === "object" && !Array.isArray(v)) {
+        if ("slug" in v && "name" in v) { out[k] = v.name; continue; }
+        for (const [k2, v2] of Object.entries(v)) if (v2 == null || typeof v2 !== "object") out[`${k}.${k2}`] = v2;
+      } else if (Array.isArray(v)) {
+        if (v.every((x) => x == null || typeof x !== "object")) out[k] = v.join(" / ");
+      } else out[k] = v;
+    }
+    return out;
+  }
+
+  async function compare() {
+    if (picked.length !== 2) return;
+    const collection = colSel.value;
+    cmpWrap.hidden = false;
+    cmpTable.innerHTML = '<tbody><tr><td class="sr-empty">Loading both records…</td></tr></tbody>';
+    try {
+      const [a, b] = await Promise.all(picked.map((slug) => getJSON(`v1/${collection}/${slug}/index.json`)));
+      const fa = flatten(a), fb = flatten(b);
+      const keys = [...new Set([...Object.keys(fa), ...Object.keys(fb)])].filter((k) => fa[k] != null || fb[k] != null);
+      const show = (v) => v == null ? '<td class="nil">—</td>' : `<td>${esc(v)}</td>`;
+      cmpTable.innerHTML = `<thead><tr><th>field</th><th>${esc(a.name)}</th><th>${esc(b.name)}</th></tr></thead><tbody>` +
+        keys.filter((k) => k !== "name").map((k) => {
+          const same = String(fa[k]) === String(fb[k]);
+          const values = (show(fa[k]) + show(fb[k])).replace(/<td>/g, same ? "<td>" : '<td class="diff">');
+          return `<tr><td>${esc(k.replace(/_/g, " "))}</td>${values}</tr>`;
+        }).join("") + "</tbody>";
+      cmpWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch {
+      cmpTable.innerHTML = '<tbody><tr><td class="sr-empty">Could not load both records.</td></tr></tbody>';
+    }
+  }
+
+  let timer = 0;
+  qIn.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(render, 120); });
+  brandSel.addEventListener("change", render);
+  yearSel.addEventListener("change", render);
+  colSel.addEventListener("change", change);
+  cmpBtn.addEventListener("click", compare);
+  table.addEventListener("change", (e) => {
+    const slug = e.target?.dataset?.slug;
+    if (!slug) return;
+    if (e.target.checked) {
+      picked.push(slug);
+      if (picked.length > 2) {
+        const dropped = picked.shift();
+        const box = table.querySelector(`input[data-slug="${CSS.escape(dropped)}"]`);
+        if (box) box.checked = false;
+      }
+    } else picked = picked.filter((s) => s !== slug);
+    updateCompare();
+  });
+  // A name opens the full record in the playground below.
+  table.addEventListener("click", (e) => {
+    const slug = e.target?.dataset?.open;
+    if (!slug || !resSel) return;
+    const collection = colSel.value;
+    if ([...resSel.options].some((o) => o.value === collection)) {
+      resSel.value = collection; slugIn.value = slug;
+      populateSlugs(collection);
+      run(collection, slug);
+    }
+  });
+  change();
+})();
+
+/* ============================================================
    FEATURED DEVICES
    ============================================================ */
 

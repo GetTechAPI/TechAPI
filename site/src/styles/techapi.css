@@ -580,6 +580,9 @@ footer { padding: 48px 0 60px; border-top: 1px solid var(--border); }
 .sr-table a { color: var(--accent-text); }
 .sr-table input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
 .sr-cmp { table-layout: fixed; }
+.sr-toggle { display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; color: var(--muted); font-size: 13px; cursor: pointer; }
+.sr-toggle input { accent-color: var(--accent); }
+.sr-table td.variants { color: var(--muted); }
 .sr-cmp th, .sr-cmp td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
 .sr-cmp th:first-child, .sr-cmp td:first-child { color: var(--muted); width: 24%; }
 .sr-cmp td.diff { color: var(--accent-text); }

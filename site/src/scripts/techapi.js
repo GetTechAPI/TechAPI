@@ -687,6 +687,8 @@ if (resSel) populateSlugs("smartphones").then((items) => {
   const cmpBtn = document.getElementById("sr-compare");
   const cmpWrap = document.getElementById("sr-cmp-wrap");
   const cmpTable = document.getElementById("sr-cmp");
+  const groupBox = document.getElementById("sr-group");
+  const groupWrap = document.getElementById("sr-group-wrap");
   const LIMIT = 50;
   const cache = {};
   let data = null;          // { fields, rows } of the current collection
@@ -704,14 +706,22 @@ if (resSel) populateSlugs("smartphones").then((items) => {
     cmpBtn.disabled = picked.length !== 2;
   }
 
+  // Closer name matches first: exact name, then names starting with the query, then the rest.
+  const rank = (name, q) => {
+    const n = String(name).toLowerCase();
+    return n === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : 3;
+  };
+
   function render() {
     if (!data) return;
     const f = data.fields;
     const iName = f.indexOf("name"), iSlug = f.indexOf("slug"), iBrand = f.indexOf("brand"), iYear = f.indexOf("year");
-    const words = qIn.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const iModel = f.indexOf("base_model_slug");
+    const grouped = iModel >= 0 && groupBox.checked;
+    const q = qIn.value.toLowerCase().trim();
+    const words = q.split(/\s+/).filter(Boolean);
     const brand = brandSel.value, year = yearSel.value;
-    const hits = [];
-    let total = 0;
+    let matches = [];
     for (const row of data.rows) {
       if (brand && row[iBrand] !== brand) continue;
       if (year && String(row[iYear]) !== year) continue;
@@ -719,25 +729,49 @@ if (resSel) populateSlugs("smartphones").then((items) => {
         const hay = (String(row[iName]) + " " + row[iSlug]).toLowerCase();
         if (!words.every((w) => hay.includes(w))) continue;
       }
-      total++;
-      if (hits.length < LIMIT) hits.push(row);
+      matches.push(row);
     }
-    statusNode.textContent = total > LIMIT
-      ? `${total.toLocaleString()} records match · showing the first ${LIMIT}`
-      : `${total.toLocaleString()} record${total === 1 ? "" : "s"} match`;
+    const records = matches.length;
+    // One row per model: the base record stands for its storage/RAM variants.
+    const variants = new Map();
+    if (grouped) {
+      const byModel = new Map();
+      for (const row of matches) {
+        const key = row[iBrand] + "/" + (row[iModel] ?? row[iSlug]);
+        const seen = byModel.get(key);
+        if (!seen) { byModel.set(key, row); variants.set(row, 1); continue; }
+        variants.set(seen, variants.get(seen) + 1);
+        if (row[iSlug] === row[iModel] && seen[iSlug] !== seen[iModel]) {  // prefer the base record
+          variants.set(row, variants.get(seen)); variants.delete(seen); byModel.set(key, row);
+        }
+      }
+      matches = [...byModel.values()];
+    }
+    if (q) matches = matches.map((row, i) => [rank(row[iName], q), i, row])
+      .sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
+    const total = matches.length;
+    const hits = matches.slice(0, LIMIT);
+    const noun = grouped ? "model" : "record";
+    const extra = grouped && records !== total ? ` (${records.toLocaleString()} records with variants)` : "";
+    statusNode.textContent = (total > LIMIT
+      ? `${total.toLocaleString()} ${noun}s match · showing the first ${LIMIT}`
+      : `${total.toLocaleString()} ${noun}${total === 1 ? "" : "s"} match`) + extra;
     statusNode.className = "status ok";
     if (!hits.length) {
       table.innerHTML = '<tbody><tr><td class="sr-empty">Nothing matches. Try fewer words or another collection.</td></tr></tbody>';
       return;
     }
-    const cols = f.map((name, i) => ({ name, i })).filter((c) => c.name !== "slug");
-    const head = "<tr><th></th>" + cols.map((c) => `<th>${esc(c.name.replace(/_/g, " "))}</th>`).join("") + "</tr>";
+    const cols = f.map((name, i) => ({ name, i })).filter((c) => c.name !== "slug" && c.name !== "base_model_slug");
+    const head = "<tr><th></th>" + cols.map((c) => `<th>${esc(c.name.replace(/_/g, " "))}</th>`).join("") +
+      (grouped ? "<th>variants</th>" : "") + "</tr>";
     const body = hits.map((row) => {
       const slug = row[iSlug];
       const tick = `<td><input type="checkbox" data-slug="${esc(slug)}" aria-label="Compare ${esc(row[iName])}"${picked.includes(slug) ? " checked" : ""}></td>`;
+      const n = variants.get(row) || 1;
       return "<tr>" + tick + cols.map((c) => c.name === "name"
         ? `<td class="name"><a href="#playground" data-open="${esc(slug)}">${esc(row[c.i])}</a></td>`
-        : cell(row[c.i])).join("") + "</tr>";
+        : cell(row[c.i])).join("") +
+        (grouped ? `<td class="variants">${n > 1 ? n : ""}</td>` : "") + "</tr>";
     }).join("");
     table.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
   }
@@ -751,6 +785,7 @@ if (resSel) populateSlugs("smartphones").then((items) => {
       const d = await load(collection);
       if (mine !== token) return;
       data = d;
+      groupWrap.hidden = d.fields.indexOf("base_model_slug") < 0;
       const iBrand = d.fields.indexOf("brand"), iYear = d.fields.indexOf("year");
       const brands = new Set(), years = new Set();
       for (const row of d.rows) {
@@ -808,6 +843,7 @@ if (resSel) populateSlugs("smartphones").then((items) => {
   qIn.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(render, 120); });
   brandSel.addEventListener("change", render);
   yearSel.addEventListener("change", render);
+  groupBox.addEventListener("change", render);
   colSel.addEventListener("change", change);
   cmpBtn.addEventListener("click", compare);
   table.addEventListener("change", (e) => {

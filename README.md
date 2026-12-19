@@ -15,7 +15,7 @@
   &nbsp;Data: <strong>CC-BY-SA 4.0</strong>
 </p>
 
-**227,283 records** in 16 collections, **105,085 checked against the source they cite** · last release 2026-12-11 ·
+**227,291 records** in 16 collections, **105,227 checked against the source they cite** · [latest release](https://github.com/GetTechAPI/TechAPI/releases/latest) ·
 [site and playground](https://gettechapi.github.io/TechAPI/) · [API reference](https://gettechapi.github.io/TechAPI/docs/)
 
 ## Quick start
@@ -62,25 +62,30 @@ Requests from a browser work: GitHub Pages sends `Access-Control-Allow-Origin: *
 
 ## Collections
 
-| Collection | What it holds | Records | Verified |
-| --- | --- | ---: | ---: |
-| [`/v1/cpus`](https://gettechapi.github.io/TechAPI/v1/cpus/index.json) | Desktop, laptop and server processors | 6,437 | 95% |
-| [`/v1/gpus`](https://gettechapi.github.io/TechAPI/v1/gpus/index.json) | Graphics chips | 2,864 | 75% |
-| [`/v1/socs`](https://gettechapi.github.io/TechAPI/v1/socs/index.json) | Mobile systems-on-chip | 1,449 | 50% |
-| [`/v1/sockets`](https://gettechapi.github.io/TechAPI/v1/sockets/index.json) | CPU sockets | 86 | 95% |
-| [`/v1/chipsets`](https://gettechapi.github.io/TechAPI/v1/chipsets/index.json) | Motherboard chipsets | 726 | 80% |
-| [`/v1/standards`](https://gettechapi.github.io/TechAPI/v1/standards/index.json) | PC-building standards (form factors, memory grades, 80 Plus, M.2, PCIe) | 141 | 0% |
-| [`/v1/smartphones`](https://gettechapi.github.io/TechAPI/v1/smartphones/index.json) | Phones, one record per variant | 97,880 | 27% |
-| [`/v1/tablets`](https://gettechapi.github.io/TechAPI/v1/tablets/index.json) | Tablets | 3,773 | 25% |
-| [`/v1/laptops`](https://gettechapi.github.io/TechAPI/v1/laptops/index.json) | Laptops | 6,514 | 16% |
-| [`/v1/monitors`](https://gettechapi.github.io/TechAPI/v1/monitors/index.json) | Monitors | 440 | 8% |
-| [`/v1/watches`](https://gettechapi.github.io/TechAPI/v1/watches/index.json) | Smartwatches | 598 | 31% |
-| [`/v1/pdas`](https://gettechapi.github.io/TechAPI/v1/pdas/index.json) | PDAs | 470 | 23% |
-| [`/v1/brands`](https://gettechapi.github.io/TechAPI/v1/brands/index.json) | Manufacturers | 3,117 | 6% |
-| [`/v1/software`](https://gettechapi.github.io/TechAPI/v1/software/index.json) | Software titles | 42,492 | 67% |
-| [`/v1/websites`](https://gettechapi.github.io/TechAPI/v1/websites/index.json) | Websites | 39,930 | 94% |
-| [`/v1/device-catalog`](https://gettechapi.github.io/TechAPI/v1/device-catalog/index.json) | Device model numbers and codenames | 20,366 | 0% |
-| **Total** | | **227,283** | **46%** |
+| Collection | What it holds | Records | Products | Verified |
+| --- | --- | ---: | ---: | ---: |
+| [`/v1/cpus`](https://gettechapi.github.io/TechAPI/v1/cpus/index.json) | Desktop, laptop and server processors | 6,437 | 6,437 | 95% |
+| [`/v1/gpus`](https://gettechapi.github.io/TechAPI/v1/gpus/index.json) | Graphics chips | 2,864 | 2,864 | 75% |
+| [`/v1/socs`](https://gettechapi.github.io/TechAPI/v1/socs/index.json) | Mobile systems-on-chip | 1,449 | 1,449 | 50% |
+| [`/v1/sockets`](https://gettechapi.github.io/TechAPI/v1/sockets/index.json) | CPU sockets | 86 | 86 | 95% |
+| [`/v1/chipsets`](https://gettechapi.github.io/TechAPI/v1/chipsets/index.json) | Motherboard chipsets | 726 | 726 | 80% |
+| [`/v1/standards`](https://gettechapi.github.io/TechAPI/v1/standards/index.json) | PC-building standards (form factors, memory grades, 80 Plus, M.2, PCIe) | 141 | 141 | 87% |
+| [`/v1/smartphones`](https://gettechapi.github.io/TechAPI/v1/smartphones/index.json) | Phones, one record per variant | 97,881 | 43,325 | 27% |
+| [`/v1/tablets`](https://gettechapi.github.io/TechAPI/v1/tablets/index.json) | Tablets | 3,777 | 1,630 | 25% |
+| [`/v1/laptops`](https://gettechapi.github.io/TechAPI/v1/laptops/index.json) | Laptops | 6,514 | 5,775 | 16% |
+| [`/v1/monitors`](https://gettechapi.github.io/TechAPI/v1/monitors/index.json) | Monitors | 440 | 416 | 8% |
+| [`/v1/watches`](https://gettechapi.github.io/TechAPI/v1/watches/index.json) | Smartwatches | 601 | 365 | 31% |
+| [`/v1/pdas`](https://gettechapi.github.io/TechAPI/v1/pdas/index.json) | PDAs | 470 | 463 | 23% |
+| [`/v1/brands`](https://gettechapi.github.io/TechAPI/v1/brands/index.json) | Manufacturers | 3,117 | 3,117 | 6% |
+| [`/v1/software`](https://gettechapi.github.io/TechAPI/v1/software/index.json) | Software titles | 42,492 | 42,492 | 67% |
+| [`/v1/websites`](https://gettechapi.github.io/TechAPI/v1/websites/index.json) | Websites | 39,930 | 39,930 | 94% |
+| [`/v1/device-catalog`](https://gettechapi.github.io/TechAPI/v1/device-catalog/index.json) | Device model numbers and codenames | 20,366 | 20,366 | 0% |
+| **Total** | | **227,291** | | **46%** |
+
+"Products" counts a phone, tablet or laptop once however many storage, RAM or
+regional variants it has: the 97,881 smartphone records describe 43,325 phones.
+Hardware makes up 121,386 records (63,677 products); the rest are software
+titles, websites, model-number entries and brands.
 
 "Verified" means the record was compared with the source it cites and at least
 two fields agree and none conflicts. A value no source states is `null`, never

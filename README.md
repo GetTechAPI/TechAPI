@@ -5,8 +5,8 @@
 <h1 align="center">TechAPI</h1>
 
 <p align="center">
-  <strong>Curated, open dataset for consumer electronics specs.</strong><br>
-  Free, share-alike, machine-readable.
+  <strong>Open, source-cited specs for PC parts: CPUs, GPUs, chipsets, sockets and standards.</strong><br>
+  Plus phones, tablets, laptops and more. Free, share-alike, static JSON.
 </p>
 
 <p align="center">
@@ -15,7 +15,8 @@
   &nbsp;Data: <strong>CC-BY-SA 4.0</strong>
 </p>
 
-**227,291 records** in 16 collections, **105,227 checked against the source they cite** · [latest release](https://github.com/GetTechAPI/TechAPI/releases/latest) ·
+**PC parts:** 6,437 processors (95% verified), 2,864 graphics chips, 726 chipsets, 86 sockets, 141 standards.<br>
+**All:** 227,291 records in 16 collections, **105,227 checked against the source they cite** · [latest release](https://github.com/GetTechAPI/TechAPI/releases/latest) ·
 [site and playground](https://gettechapi.github.io/TechAPI/) · [API reference](https://gettechapi.github.io/TechAPI/docs/)
 
 ## Quick start
@@ -81,6 +82,10 @@ Requests from a browser work: GitHub Pages sends `Access-Control-Allow-Origin: *
 | [`/v1/websites`](https://gettechapi.github.io/TechAPI/v1/websites/index.json) | Websites | 39,930 | 39,930 | 94% |
 | [`/v1/device-catalog`](https://gettechapi.github.io/TechAPI/v1/device-catalog/index.json) | Device model numbers and codenames | 20,366 | 20,366 | 0% |
 | **Total** | | **227,291** | | **46%** |
+
+PC parts are actively maintained: new processors, graphics cards and chipsets
+are added as they launch. The other collections are kept and corrected when a
+mistake is reported.
 
 "Products" counts a phone, tablet or laptop once however many storage, RAM or
 regional variants it has: the 97,881 smartphone records describe 43,325 phones.

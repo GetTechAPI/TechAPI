@@ -3,6 +3,7 @@
   "name": "Radeon RX 5600",
   "manufacturer": "amd",
   "architecture": null,
+  "segment": "desktop",
   "release_date": "2020-01-21",
   "cuda_cores": null,
   "stream_processors": 2048,
@@ -13,12 +14,13 @@
   "memory_bus_bit": 192,
   "memory_bandwidth_gbps": 288.0,
   "base_clock_mhz": null,
-  "boost_clock_mhz": null,
-  "tdp_w": null,
+  "boost_clock_mhz": 1560,
+  "tdp_w": 150,
   "pcie_version": "PCIe 4.0 x16",
   "fp32_tflops": null,
   "verified": true,
   "source_urls": [
-    "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units"
+    "https://en.wikipedia.org/wiki/List_of_AMD_graphics_processing_units",
+    "https://en.wikipedia.org/wiki/Radeon_RX_5000_series"
   ]
 }

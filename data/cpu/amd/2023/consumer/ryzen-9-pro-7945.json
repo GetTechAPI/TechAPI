@@ -5,7 +5,7 @@
   "release_date": "2023-06-13",
   "segment": "desktop",
   "architecture": "Zen 4",
-  "socket": null,
+  "socket": "AM5",
   "process_node": null,
   "cores": 12,
   "threads": 24,
@@ -16,8 +16,8 @@
   "l3_cache_mb": 64.0,
   "tdp_w": 65,
   "max_tdp_w": null,
-  "integrated_graphics": null,
-  "memory_support": null,
+  "integrated_graphics": "AMD Radeon Graphics (2CU)",
+  "memory_support": "DDR5-5200",
   "msrp_usd": null,
   "verified": true,
   "source_urls": [
@@ -27,5 +27,6 @@
   "geekbench_multi": 14516,
   "geekbench_single": 2892,
   "cinebench_r23_multi": 28905,
-  "cinebench_r23_single": 1964
+  "cinebench_r23_single": 1964,
+  "socket_slug": "am5"
 }

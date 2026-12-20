@@ -5,7 +5,7 @@
   "release_date": "2024-01-01",
   "segment": "desktop",
   "architecture": "Raptor Lake-S Refresh",
-  "socket": null,
+  "socket": "LGA1700",
   "process_node": "Intel 7",
   "cores": 16,
   "threads": 24,
@@ -15,13 +15,14 @@
   "boost_clock_ghz": 5.4,
   "l3_cache_mb": 36.0,
   "tdp_w": 65,
-  "max_tdp_w": null,
+  "max_tdp_w": 219,
   "integrated_graphics": null,
-  "memory_support": null,
+  "memory_support": "DDR5-5600 / DDR4-3200",
   "verified": true,
   "source_urls": [
     "https://en.wikipedia.org/wiki/List_of_Intel_Core_desktop_processors",
     "https://en.wikipedia.org/wiki/List_of_Intel_processors",
     "https://en.wikipedia.org/wiki/Raptor_Lake"
-  ]
+  ],
+  "socket_slug": "lga1700"
 }

@@ -5,7 +5,7 @@
   "release_date": "2026-06-30",
   "segment": "desktop",
   "architecture": "Zen 5",
-  "socket": null,
+  "socket": "AM5",
   "process_node": null,
   "cores": 16,
   "threads": 32,
@@ -16,8 +16,8 @@
   "l3_cache_mb": 128.0,
   "tdp_w": 170,
   "max_tdp_w": null,
-  "integrated_graphics": null,
-  "memory_support": null,
+  "integrated_graphics": "AMD Radeon Graphics (2CU)",
+  "memory_support": "DDR5-5600",
   "msrp_usd": null,
   "verified": true,
   "source_urls": [
@@ -29,5 +29,6 @@
   "passmark_cpu_mark": 68846,
   "passmark_single": 4654,
   "geekbench_multi": 21276,
-  "geekbench_single": 3333
+  "geekbench_single": 3333,
+  "socket_slug": "am5"
 }

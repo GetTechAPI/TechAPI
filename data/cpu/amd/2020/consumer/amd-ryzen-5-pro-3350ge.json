@@ -5,7 +5,7 @@
   "release_date": "2020-07-21",
   "segment": "desktop",
   "architecture": "Zen+",
-  "socket": null,
+  "socket": "AM4",
   "process_node": null,
   "cores": 4,
   "threads": 4,
@@ -16,8 +16,8 @@
   "l3_cache_mb": 4.0,
   "tdp_w": 35,
   "max_tdp_w": null,
-  "integrated_graphics": null,
-  "memory_support": null,
+  "integrated_graphics": "AMD Radeon Vega 10",
+  "memory_support": "DDR4-2933",
   "cinebench_r23_single": null,
   "cinebench_r23_multi": null,
   "cinebench_2024_single": null,
@@ -43,5 +43,6 @@
     "https://www.kaggle.com/datasets/lincolnzh/cpu-specifications-dataset",
     "https://www.cpubenchmark.net/cpu.php?cpu=AMD+Ryzen+5+PRO+3350GE",
     "https://en.wikipedia.org/wiki/List_of_AMD_Ryzen_processors"
-  ]
+  ],
+  "socket_slug": "am4"
 }
